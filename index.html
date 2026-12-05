@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#F0F7FF">
+  <title>芒小果 · AI 聊天助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="phone" id="phone">
+    <!-- 背景光斑 -->
+    <div class="bg-glows" aria-hidden="true">
+      <div class="glow glow--cyan"></div>
+      <div class="glow glow--orange"></div>
+      <div class="glow glow--purple"></div>
+      <div class="glow glow--blue"></div>
+    </div>
+
+    <!-- 状态栏 -->
+    <header class="status-bar">
+      <span class="status-bar__time">9:41</span>
+      <div class="status-bar__icons" aria-hidden="true">
+        <img src="assets/CodeBuddyAssets/73_477/3.svg" alt="">
+        <img src="assets/CodeBuddyAssets/73_477/4.svg" alt="">
+        <img src="assets/CodeBuddyAssets/73_477/5.svg" alt="">
+      </div>
+    </header>
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav" aria-label="顶部导航">
+      <button class="top-nav__icon" type="button" data-action="back" aria-label="返回">
+        <img src="assets/CodeBuddyAssets/73_477/10.svg" alt="">
+      </button>
+
+      <button class="character-switch" type="button" data-action="switch" aria-label="切换角色，当前芒小果">
+        <img class="character-switch__shadow" src="assets/CodeBuddyAssets/73_477/13.svg" alt="" aria-hidden="true">
+        <span class="character-switch__inner">
+          <img src="assets/CodeBuddyAssets/73_477/avatar_01_nav_character.png" alt="" aria-hidden="true">
+          <span class="character-switch__name">芒小果</span>
+          <img src="assets/CodeBuddyAssets/73_477/12.svg" alt="" aria-hidden="true">
+        </span>
+      </button>
+
+      <button class="top-nav__icon top-nav__icon--more" type="button" data-action="more" aria-label="更多">
+        <img src="assets/CodeBuddyAssets/73_477/9.svg" alt="">
+      </button>
+    </nav>
+
+    <div class="view" id="view-home">
+    <main>
+      <!-- 主视觉 Hero -->
+      <section class="hero" aria-label="角色介绍">
+        <img class="hero__side-card" src="assets/CodeBuddyAssets/73_477/card_02_hero_side_light.png" alt="" aria-hidden="true">
+
+        <div class="hero__card">
+          <img class="hero__card-img" src="assets/CodeBuddyAssets/73_477/card_01_hero_blue.png" alt="" aria-hidden="true">
+          <div class="solar-term" aria-label="今日节气 小满 05/21">
+            <span class="solar-term__label">今日节气</span>
+            <span class="solar-term__divider" aria-hidden="true"></span>
+            <div class="solar-term__info">
+              <span class="solar-term__name">小满</span>
+              <span class="solar-term__date">05/21</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__avatar-frame" aria-label="芒小果角色形象">
+          <video class="hero__avatar" autoplay loop muted playsinline aria-label="芒小果角色动画">
+            <source src="assets/CodeBuddyAssets/73_477/char_02_manguo_anim.webm" type="video/webm">
+            <source src="assets/CodeBuddyAssets/73_477/char_01_manguo_anim.mp4" type="video/mp4">
+          </video>
+        </div>
+        <img class="hero__sparkle" src="assets/CodeBuddyAssets/73_477/16.svg" alt="" aria-hidden="true">
+
+        <h1 class="hero__title">HI~我是芒小果</h1>
+        <p class="hero__subtitle">今天心情咋样，陪你唠唠呀~</p>
+
+        <div class="hero__tags" aria-label="角色标签">
+          <span class="tag tag--enfp">ENFP</span>
+          <span class="tag tag--sun">小太阳</span>
+          <span class="tag tag--brain">脑洞达人</span>
+        </div>
+      </section>
+
+      <!-- 引导区 -->
+      <section class="guide" aria-label="快捷入口">
+        <button class="history-link" type="button" data-action="history">
+          <img src="assets/CodeBuddyAssets/73_477/7.svg" alt="" aria-hidden="true">
+          <span>查看历史对话</span>
+          <img src="assets/CodeBuddyAssets/73_477/8.svg" alt="" aria-hidden="true">
+        </button>
+
+        <div class="prompt-bubble" id="prompt-bubble">
+          <img src="assets/CodeBuddyAssets/73_477/6.svg" alt="" aria-hidden="true">
+          <div class="prompt-bubble__text">今天想聊点什么？</div>
+        </div>
+      </section>
+
+      <!-- 话题区（发送消息后隐藏） -->
+      <section class="topics" id="topics-section" aria-labelledby="topics-title">
+        <div class="topics__header">
+          <h2 class="topics__title" id="topics-title">
+            <img src="assets/CodeBuddyAssets/73_477/2.svg" alt="" aria-hidden="true">
+            <span>猜你想聊的话题</span>
+          </h2>
+          <button class="topics__refresh" type="button" data-action="refresh" aria-label="换一换话题">
+            <span>换一换</span>
+            <img src="assets/CodeBuddyAssets/73_477/1.svg" alt="" aria-hidden="true">
+          </button>
+        </div>
+
+        <div class="topics__list">
+          <button class="topic-card" type="button" data-topic="被治愈了" data-desc="想听点暖心的话">
+            <span class="topic-card__surface" aria-hidden="true"></span>
+            <span class="topic-card__content">
+              <span class="topic-card__icon-wrap"><img class="topic-card__icon" src="assets/CodeBuddyAssets/73_477/19.svg" alt="" aria-hidden="true"></span>
+              <span class="topic-card__labels">
+                <span class="topic-card__name">被治愈了</span>
+                <span class="topic-card__desc">想听点暖心的话</span>
+              </span>
+            </span>
+            <img class="topic-card__decor" src="assets/CodeBuddyAssets/73_477/18.svg" alt="" aria-hidden="true">
+          </button>
+
+          <button class="topic-card" type="button" data-topic="最近有点累" data-desc="陪我放松一下">
+            <span class="topic-card__surface" aria-hidden="true"></span>
+            <span class="topic-card__content">
+              <span class="topic-card__icon-wrap"><img class="topic-card__icon" src="assets/CodeBuddyAssets/73_477/20.svg" alt="" aria-hidden="true"></span>
+              <span class="topic-card__labels">
+                <span class="topic-card__name">最近有点累</span>
+                <span class="topic-card__desc">陪我放松一下</span>
+              </span>
+            </span>
+            <img class="topic-card__decor" src="assets/CodeBuddyAssets/73_477/21.svg" alt="" aria-hidden="true">
+          </button>
+
+          <button class="topic-card" type="button" data-topic="Citywalk" data-desc="发现附近的小惊喜">
+            <span class="topic-card__surface" aria-hidden="true"></span>
+            <span class="topic-card__content">
+              <span class="topic-card__icon-wrap"><img class="topic-card__icon" src="assets/CodeBuddyAssets/73_477/22.svg" alt="" aria-hidden="true"></span>
+              <span class="topic-card__labels">
+                <span class="topic-card__name">Citywalk</span>
+                <span class="topic-card__desc">发现附近的小惊喜</span>
+              </span>
+            </span>
+            <img class="topic-card__decor" src="assets/CodeBuddyAssets/73_477/23.svg" alt="" aria-hidden="true">
+          </button>
+        </div>
+      </section>
+
+      <!-- 首页对话消息区（发送消息后在话题区原地显示） -->
+      <div class="home-chat" id="home-chat" hidden>
+        <div class="home-chat__messages" id="home-chat-messages" role="log" aria-live="polite" aria-label="对话内容"></div>
+      </div>
+    </main>
+
+    <!-- 底部输入区 -->
+    <footer class="composer">
+      <div class="composer__box">
+        <input class="composer__input" id="home-input" type="text" placeholder="发送消息给芒小果..." aria-label="发送消息给芒小果" autocomplete="off">
+      </div>
+      <button class="composer__send" type="button" data-action="send" aria-label="发送消息">
+        <img src="assets/CodeBuddyAssets/73_477/17.png" alt="">
+      </button>
+      <p class="composer__note">生成内容仅供参考</p>
+    </footer>
+    </div>
+
+    <!-- 对话页 -->
+    <div class="view view--chat" id="view-chat" hidden>
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="对话内容"></div>
+      <footer class="composer composer--chat">
+        <div class="composer__box">
+          <input class="composer__input" id="chat-input" type="text" placeholder="发送消息给芒小果..." aria-label="发送消息给芒小果" autocomplete="off">
+        </div>
+        <button class="composer__send" type="button" data-action="send-chat" aria-label="发送消息">
+          <img src="assets/CodeBuddyAssets/73_477/17.png" alt="">
+        </button>
+        <p class="composer__note">生成内容仅供参考</p>
+      </footer>
+    </div>
+
+    <!-- 历史页 -->
+    <div class="view view--history" id="view-history" hidden>
+      <div class="history-page">
+        <h2 class="history-page__title">历史对话</h2>
+        <ul class="history-list" id="history-list"></ul>
+      </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
