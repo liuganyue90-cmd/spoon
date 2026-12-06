@@ -20,7 +20,7 @@
   --placeholder: #A0A0A0;
   --note: #C5C5C5;
   --history: #45527B;
-  --solar: rgba(62.60, 118.59, 168.37, 0.60);
+  --solar: rgba(127, 149, 185, 0.79);
 }
 
 * {
@@ -30,14 +30,14 @@
 html,
 body {
   margin: 0;
-  padding: 0;
+  padding: 32px 16px;
   width: 100%;
   height: 100%;
-  background: #E9EEF3;
+  background: radial-gradient(ellipse at 50% 0%, #eef3f8 0%, #c9d4e2 100%);
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  overflow: hidden;
+  overflow: auto;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   font-family: var(--font-cn);
@@ -49,8 +49,27 @@ body {
   height: var(--phone-h);
   flex: 0 0 auto;
   overflow: hidden;
-  background: linear-gradient(180deg, #F0F7FF 39%, #F2F4F5 100%);
+  background: url('assets/CodeBuddyAssets/73_477/bg_01_home.png') center center / 100% 100% no-repeat;
   transform-origin: top center;
+  border-radius: 46px;
+  box-shadow:
+    0 0 0 11px #1c1c1e,
+    0 0 0 13px #34343a,
+    0 24px 50px rgba(20, 30, 50, .35);
+}
+
+.phone::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 104px;
+  height: 28px;
+  background: #000;
+  border-radius: 18px;
+  z-index: 20;
+  pointer-events: none;
 }
 
 button {
@@ -68,6 +87,7 @@ button:focus-visible {
    背景光斑
    ============================================================ */
 .bg-glows {
+  display: none;
   position: absolute;
   left: -219px;
   top: -117px;
@@ -302,13 +322,14 @@ button:focus-visible {
   height: 116.5px;
 }
 
-/* 蓝色主卡背景（不含角色，切图 2 倍，缩小一半显示） */
+/* 蓝色主卡背景（不含角色，切图 2 倍，缩小一半显示）
+   相对画布水平居中，垂直位置恢复原值 */
 .hero__card {
   position: absolute;
-  left: 0;
-  top: 11.49px;
-  width: 377px;
-  height: 152.5px;
+  left: -10px;
+  top: 7.49px;
+  width: 389px;
+  height: 164.5px;
 }
 
 .hero__card-img {
@@ -323,7 +344,7 @@ button:focus-visible {
   left: 7px;
   top: -15px;
   width: 150px;
-  height: 172px;
+  height: 173px;
   overflow: hidden;
   border-radius: 18px;
   z-index: 3;
@@ -347,10 +368,10 @@ button:focus-visible {
 .hero__title {
   position: absolute;
   left: 163px;
-  top: 71px;
+  top: 75px;
   margin: 0;
-  font: 700 20px/1.2 var(--font-display);
-  background: var(--title);
+  font: 400 20px/1.2 'AaYuanWeiTuSi', var(--font-cn);
+  background: linear-gradient(90deg, rgba(0, 95, 255, 1) 0%, rgba(9, 52, 105, 1) 100%);
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
@@ -410,20 +431,29 @@ button:focus-visible {
   color: #6A70E4;
 }
 
-/* 今日节气 */
+/* 今日节气（Figma 133_253：整体 91×28，相对 .hero 位于 left:256/top:28，
+   即浅蓝卡 202/20 + 组内偏移 54/8；图标 22×16 垂直居中，文字区 left:31） */
 .solar-term {
   position: absolute;
-  left: 278px;
-  top: 19.51px;
-  width: 63px;
-  height: 29px;
+  left: 256px;
+  top: 30px;
+  width: 91px;
+  height: 28px;
   color: var(--solar);
   z-index: 4;
 }
 
-.solar-term__label {
+.solar-term__icon {
   position: absolute;
   left: 0;
+  top: 4px;
+  width: 21.5px;
+  height: 16px;
+}
+
+.solar-term__label {
+  position: absolute;
+  left: 31px;
   top: 0;
   width: 20px;
   font: 500 10px/1.2 var(--font-cn);
@@ -433,18 +463,18 @@ button:focus-visible {
 
 .solar-term__divider {
   position: absolute;
-  left: 27.68px;
+  left: 57.68px;
   top: 21.78px;
   width: 13px;
   height: 0;
   transform: rotate(-90deg);
   transform-origin: top left;
-  border-top: 0.6px solid rgba(63, 119, 168, 0.40);
+  border-top: 0.6px solid rgba(127, 149, 185, 0.79);
 }
 
 .solar-term__info {
   position: absolute;
-  left: 35px;
+  left: 63px;
   top: 0;
   width: 28px;
 }
@@ -458,7 +488,7 @@ button:focus-visible {
 .solar-term__date {
   position: absolute;
   left: 0;
-  top: 15px;
+  top: 14px;
   font: 500 10px/1.2 var(--font-cn);
   white-space: nowrap;
 }

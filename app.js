@@ -5,8 +5,8 @@
   if (!phone) return;
 
   /* ---------- 移动端等比适配 ---------- */
-  var BASE_W = 393;
-  var BASE_H = 852;
+  var BASE_W = 455;
+  var BASE_H = 950;
 
   function fitPhone() {
     var scale = Math.min(window.innerWidth / BASE_W, window.innerHeight / BASE_H, 1);
