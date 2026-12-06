@@ -28,6 +28,8 @@
   var chatMessages = document.getElementById('chat-messages');
   var homeChat = document.getElementById('home-chat');
   var homeChatMessages = document.getElementById('home-chat-messages');
+  var homeChatPullHint = document.getElementById('home-chat-pull-hint');
+  var historyLink = document.querySelector('.history-link');
   var topicsSection = document.getElementById('topics-section');
   var promptBubble = document.getElementById('prompt-bubble');
   var historyList = document.getElementById('history-list');
@@ -96,6 +98,13 @@
   var currentTopicGroup = 0;
   var currentCharacter = 0;
 
+  /* ---------- 更早的消息（点击/下拉加载） ---------- */
+  var OLDER_MESSAGES = [];
+  HISTORY.forEach(function (item) {
+    item.messages.forEach(function (m) { OLDER_MESSAGES.push(m); });
+  });
+  var olderIndex = OLDER_MESSAGES.length;
+
   /* ---------- 话题与角色渲染 ---------- */
   var topicCards = document.querySelectorAll('.topic-card');
 
@@ -152,6 +161,41 @@
     });
   }
 
+  /* ---------- 加载更早的消息 ---------- */
+  function loadOlderMessages() {
+    if (olderIndex <= 0) {
+      showToast('没有更早的消息了');
+      return;
+    }
+    var end = olderIndex;
+    var start = Math.max(0, end - 2);
+    var batch = OLDER_MESSAGES.slice(start, end);
+    olderIndex = start;
+
+    var el = homeChatMessages;
+    var oldHeight = el.scrollHeight;
+    var oldTop = el.scrollTop;
+    for (var i = batch.length - 1; i >= 0; i--) {
+      var m = batch[i];
+      var row = document.createElement('div');
+      row.className = 'message message--' + (m.role === 'user' ? 'user' : 'ai');
+      row.style.animation = 'none';
+      if (m.role === 'ai') {
+        var av = document.createElement('img');
+        av.className = 'message__avatar';
+        av.src = avatarSrc;
+        av.alt = '';
+        row.appendChild(av);
+      }
+      var bubble = document.createElement('div');
+      bubble.className = 'message__bubble';
+      bubble.textContent = m.text;
+      row.appendChild(bubble);
+      el.insertBefore(row, el.firstChild);
+    }
+    el.scrollTop = oldTop + (el.scrollHeight - oldHeight);
+  }
+
   /* ---------- 视图切换 ---------- */
   function showView(name) {
     Object.keys(views).forEach(function (key) {
@@ -164,8 +208,8 @@
   }
 
   function goHistory() {
-    renderHistory();
-    showView('history');
+    enterHomeChat();
+    loadOlderMessages();
   }
 
   function goHome() {
@@ -224,6 +268,7 @@
     homeChatActive = true;
     topicsSection.hidden = true;
     promptBubble.hidden = true;
+    if (historyLink) historyLink.hidden = true;
     homeChat.hidden = false;
 
     // 将固定的引导消息作为第一条消息插入消息流，随后续消息一起滚动
@@ -245,9 +290,11 @@
   function resetHomeChat() {
     homeChatActive = false;
     homeChatMessages.innerHTML = '';
+    olderIndex = OLDER_MESSAGES.length;
     homeChat.hidden = true;
     topicsSection.hidden = false;
     promptBubble.hidden = false;
+    if (historyLink) historyLink.hidden = false;
   }
 
   function pickReply(text) {
@@ -420,5 +467,58 @@
       updateSendButton(homeInput);
       homeInput.focus();
     });
+  });
+
+  /* ---------- 下拉聊天区加载更早消息（触摸 + 鼠标） ---------- */
+  var pullStartY = 0;
+  var isPulling = false;
+  var PULL_THRESHOLD = 60;
+
+  function onPullStart(y) {
+    if (homeChatMessages.scrollTop <= 0) {
+      pullStartY = y;
+      isPulling = true;
+    }
+  }
+
+  function onPullMove(y) {
+    if (!isPulling || !homeChatPullHint) return;
+    var delta = y - pullStartY;
+    if (delta > 0 && homeChatMessages.scrollTop <= 0) {
+      homeChatPullHint.classList.add('is-visible');
+      homeChatPullHint.textContent = delta >= PULL_THRESHOLD
+        ? '↑ 释放加载更早消息' : '↓ 下拉加载更早消息';
+    }
+  }
+
+  function onPullEnd(y) {
+    if (!isPulling) return;
+    var delta = y - pullStartY;
+    if (homeChatPullHint) homeChatPullHint.classList.remove('is-visible');
+    if (delta >= PULL_THRESHOLD && homeChatMessages.scrollTop <= 0) {
+      loadOlderMessages();
+    }
+    pullStartY = 0;
+    isPulling = false;
+  }
+
+  homeChatMessages.addEventListener('touchstart', function (e) {
+    onPullStart(e.touches[0].clientY);
+  }, { passive: true });
+  homeChatMessages.addEventListener('touchmove', function (e) {
+    onPullMove(e.touches[0].clientY);
+  }, { passive: true });
+  homeChatMessages.addEventListener('touchend', function (e) {
+    onPullEnd(e.changedTouches[0].clientY);
+  }, { passive: true });
+
+  homeChatMessages.addEventListener('mousedown', function (e) {
+    onPullStart(e.clientY);
+  });
+  homeChatMessages.addEventListener('mousemove', function (e) {
+    onPullMove(e.clientY);
+  });
+  document.addEventListener('mouseup', function (e) {
+    onPullEnd(e.clientY);
   });
 })();
